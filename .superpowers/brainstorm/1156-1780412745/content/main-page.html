@@ -1,0 +1,70 @@
+<h2>主页面（MainActivity）设计方案</h2>
+<p class="subtitle">当前：三按钮底部并排 + ImageView。选择你喜欢的风格方向。</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="dark" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>深色科技风 🌙</h3>
+      <p>深色背景(#1a1a2e)、霓虹绿按钮(#00FF88)、半透明圆角卡片、发光阴影。适合车载/夜间使用。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="clean" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>简洁白昼风 ☀️</h3>
+      <p>白色背景、Material Design 蓝色主色调、清爽干净。适合日间使用。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="mixed" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>暗色+亮色自动切换 🌗</h3>
+      <p>利用 Material3 DayNight 主题，白天浅色、夜间深色自动切换。按钮使用渐变效果。</p>
+    </div>
+  </div>
+</div>
+
+<hr style="margin:30px 0;border-color:rgba(255,255,255,0.1)">
+
+<h2>主页面按钮布局</h2>
+<p class="subtitle">三个按钮（默认图片 / 实时检测 / 本地选图）的排列方式</p>
+
+<div class="cards">
+  <div class="card" data-choice="layout-bottom" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="height:200px;display:flex;flex-direction:column">
+          <div class="placeholder" style="flex:1;margin-bottom:8px">🖼 ImageView (图片预览区)</div>
+          <div style="display:flex;gap:8px;justify-content:center">
+            <button class="mock-button" style="background:#00FF88;color:#000">默认图片</button>
+            <button class="mock-button" style="background:#00FF88;color:#000">实时检测</button>
+            <button class="mock-button" style="background:#00FF88;color:#000">本地选图</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>底部平铺（当前）</h3>
+      <p>三按钮等宽排列在底部。简洁但占用图片显示空间。</p>
+    </div>
+  </div>
+  <div class="card" data-choice="layout-pill" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="height:200px;display:flex;flex-direction:column">
+          <div class="placeholder" style="flex:1;margin-bottom:8px">🖼 ImageView (图片预览区)</div>
+          <div style="display:flex;gap:8px;justify-content:center;padding:8px;background:rgba(0,0,0,0.4);border-radius:20px;margin:4px 16px">
+            <button class="mock-button" style="background:#00FF88;color:#000;border-radius:20px">📷 默认</button>
+            <button class="mock-button" style="background:#00FF88;color:#000;border-radius:20px">🎥 实时</button>
+            <button class="mock-button" style="background:#00FF88;color:#000;border-radius:20px">🖼 选图</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>浮动胶囊栏 ⭐推荐</h3>
+      <p>半透明毛玻璃圆角胶囊，悬浮在图片上方。图标+文字，不遮挡关键区域。</p>
+    </div>
+  </div>
+</div>

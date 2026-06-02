@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 主页面配色 -->
+    <color name="main_bg">#FFFFFFFF</color>
+    <color name="pill_bar_bg">#E6FFFFFF</color>
+
+    <!-- 按钮配色 -->
+    <color name="btn_blue">#FF2196F3</color>
+    <color name="btn_blue_pressed">#FF1976D2</color>
+    <color name="btn_green">#FF4CAF50</color>
+    <color name="btn_green_pressed">#FF388E3C</color>
+    <color name="btn_orange">#FFFF9800</color>
+    <color name="btn_orange_pressed">#FFF57C00</color>
+
+    <!-- 摄像头页面 -->
+    <color name="circle_back_bg">#26FFFFFF</color>
+    <color name="fps_bg">#1EFFFFFF</color>
+    <color name="status_safe_bg">#1E4CAF50</color>
+    <color name="status_danger_bg">#1EFF4444</color>
+</resources>

@@ -1,0 +1,67 @@
+<h2>实时检测页面（CameraActivity）</h2>
+<p class="subtitle">全屏摄像头 + 车道线叠加 + 返回按钮 + FPS/状态指示</p>
+
+<div class="cards">
+  <div class="card" data-choice="cam-clean" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">方案 A：极简沉浸式 ⭐推荐</div>
+        <div class="mockup-body" style="height:260px;display:flex;flex-direction:column;background:#1a1a2e;position:relative;overflow:hidden">
+          <div class="placeholder" style="flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center, #2a3a2e 0%, #0a0a15 100%);margin:0">📷 摄像头预览 + 绿色车道线叠加</div>
+          <!-- 左上返回 -->
+          <div style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;color:white">←</div>
+          <!-- 左中FPS -->
+          <div style="position:absolute;left:16px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);border-radius:12px;padding:6px 14px;color:white;font-size:14px;font-family:monospace">FPS 15.3</div>
+          <!-- 右中状态 -->
+          <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:rgba(0,200,0,0.2);backdrop-filter:blur(8px);border-radius:12px;padding:6px 14px;color:#00FF88;font-size:16px;font-weight:bold">安全</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>极简沉浸式</h3>
+      <p>毛玻璃圆形返回键。FPS/状态用半透明胶囊贴在画面侧边。最大预览面积。</p>
+    </div>
+  </div>
+  <div class="card" data-choice="cam-bar" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">方案 B：顶部状态栏</div>
+        <div class="mockup-body" style="height:260px;display:flex;flex-direction:column;background:#1a1a2e;position:relative;overflow:hidden">
+          <!-- 顶栏 -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);color:white">
+            <span style="font-weight:bold;font-size:14px">← 返回</span>
+            <span style="font-size:12px;opacity:0.8;font-family:monospace">FPS 15.3</span>
+            <span style="font-size:13px;color:#00FF88;font-weight:bold">● 安全</span>
+          </div>
+          <div class="placeholder" style="flex:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center, #2a3a2e 0%, #0a0a15 100%);margin:0">📷 摄像头预览</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>顶部信息栏</h3>
+      <p>所有控件和信息集中在顶部横条。传统布局，预览区稍小但信息集中。</p>
+    </div>
+  </div>
+</div>
+
+<hr style="margin:30px 0;border-color:rgba(255,255,255,0.1)">
+
+<h2>返回按钮样式</h2>
+<p class="subtitle">摄像头页面的返回方式</p>
+
+<div class="options">
+  <div class="option" data-choice="back-circle" onclick="toggleSelect(this)">
+    <div class="letter">⭕</div>
+    <div class="content">
+      <h3>圆形图标按钮 ⭐推荐</h3>
+      <p>毛玻璃半透明圆形，内置 ← 箭头。悬浮于预览上方，最小遮挡。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="back-text" onclick="toggleSelect(this)">
+    <div class="letter">🔤</div>
+    <div class="content">
+      <h3>文字按钮（当前）</h3>
+      <p>标准 Android Button，带"返回"文字。简单直接，但占用空间较大。</p>
+    </div>
+  </div>
+</div>

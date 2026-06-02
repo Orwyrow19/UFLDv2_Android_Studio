@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        google()
+        mavenCentral()
+        jcenter() // 必须加，兼容OpenCV/ONNX
+    }
+}
+
+rootProject.name = "LaneDetectAPP"
+include ':app'
+include ':opencv'

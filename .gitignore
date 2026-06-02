@@ -1,0 +1,29 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# ONNX 模型文件（体积过大，通过网盘发布）
+*.onnx
+
+# OpenCV 原生库（体积过大，通过 OpenCV Android SDK 提供）
+/opencv/native/libs/
+/opencv/native/staticlibs/
+/opencv/native/3rdparty/
+/opencv/native/bin/
+
+# 构建输出
+/app/build/
+/opencv/build/
+/app/release/

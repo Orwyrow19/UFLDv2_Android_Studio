@@ -1,0 +1,50 @@
+<h2>视觉细节确认</h2>
+<p class="subtitle">主色调、按钮样式、字体大小</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">主页面（白昼风 + 胶囊栏）</div>
+    <div class="mockup-body" style="height:300px;display:flex;flex-direction:column;background:#f5f5f5;position:relative;overflow:hidden;border-radius:0">
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;color:#999;font-size:16px">🖼 图片预览区域</div>
+      <!-- 胶囊栏 -->
+      <div style="display:flex;gap:12px;justify-content:center;padding:10px 16px;margin:0 36px 20px 36px;background:rgba(255,255,255,0.85);border-radius:28px;box-shadow:0 4px 20px rgba(0,0,0,0.1);backdrop-filter:blur(10px)">
+        <button style="background:#2196F3;color:white;border:none;border-radius:20px;padding:10px 20px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px">📷 默认图片</button>
+        <button style="background:#4CAF50;color:white;border:none;border-radius:20px;padding:10px 20px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px">🎥 实时检测</button>
+        <button style="background:#FF9800;color:white;border:none;border-radius:20px;padding:10px 20px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px">🖼 本地选图</button>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">摄像头页面（极简沉浸式）</div>
+    <div class="mockup-body" style="height:300px;display:flex;flex-direction:column;background:#1a1a2e;position:relative;overflow:hidden;border-radius:0">
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;color:#666;font-size:16px;background:radial-gradient(ellipse at center, #2a3a2e 0%, #0a0a15 100%)">📷 摄像头预览 + 绿色车道线</div>
+      <!-- 圆形返回 -->
+      <div style="position:absolute;top:16px;left:16px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;color:white;backdrop-filter:blur(10px)">←</div>
+      <!-- FPS -->
+      <div style="position:absolute;left:16px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.12);border-radius:12px;padding:6px 14px;color:rgba(255,255,255,0.9);font-size:14px;font-family:monospace;backdrop-filter:blur(8px)">FPS 15.3</div>
+      <!-- 安全 -->
+      <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:rgba(0,200,0,0.18);border-radius:12px;padding:6px 16px;color:#4CAF50;font-size:16px;font-weight:bold;backdrop-filter:blur(8px)">安全</div>
+    </div>
+  </div>
+</div>
+
+<hr style="margin:30px 0;border-color:rgba(255,255,255,0.1)">
+
+<h2>按钮配色方案</h2>
+
+<div class="options">
+  <div class="option" data-choice="color-distinct" onclick="toggleSelect(this)">
+    <div class="letter">🎨</div>
+    <div class="content">
+      <h3>三色区分 ⭐推荐</h3>
+      <p>默认图片=蓝色、实时检测=绿色、本地选图=橙色。每个按钮独立醒目。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="color-unified" onclick="toggleSelect(this)">
+    <div class="letter">🔵</div>
+    <div class="content">
+      <h3>统一蓝色系</h3>
+      <p>全部使用 Material Blue 色调，设计更统一但区分度较低。</p>
+    </div>
+  </div>
+</div>
