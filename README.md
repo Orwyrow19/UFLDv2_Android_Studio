@@ -40,17 +40,31 @@ git clone https://github.com/Orwyrow19/UFLDv2_Android_Studio.git
 
 ### 2. 下载 ONNX 模型文件
 
-下载 `ufldv2_tusimple_res18_320x800.onnx`，放入目录：
+模型文件在百度云盘：
+
+> 🔗 链接：https://pan.baidu.com/s/1b68-q_NX2PQPHZQn2h-x2A  
+> 🔑 提取码：**jfwn**
+
+网盘内包含 4 个 ONNX 模型：
+
+| 模型文件 | 数据集 | 主干网络 | 输入尺寸 | 推荐场景 |
+|----------|--------|----------|----------|----------|
+| `ufldv2_tusimple_res18_320x800.onnx` | TuSimple | ResNet-18 | 320×800 | **默认**，速度快 |
+| `ufldv2_tusimple_res34_320x800.onnx` | TuSimple | ResNet-34 | 320×800 | 精度更高 |
+| `ufldv2_culane_res18_320x1600.onnx` | CULane | ResNet-18 | 320×1600 | 场景更广 |
+| `ufldv2_culane_res34_320x1600.onnx` | CULane | ResNet-34 | 320×1600 | 最高精度 |
+
+将选用的模型文件放入：
 
 ```
 app/src/main/assets/ufldv2_tusimple_res18_320x800.onnx
 ```
 
-> 模型下载链接：（待补充）
+> 切换模型：修改 `LaneDetect.java` 第 24 行的 `MODEL_NAME` 常量即可。
 
 ### 3. 补充 OpenCV 原生库
 
-仓库排除了 OpenCV 原生库（体积过大）。请将以下目录从 OpenCV Android SDK 补充完整：
+仓库排除了 OpenCV 原生库（体积过大）。需要自行补充：
 
 ```
 opencv/native/
@@ -61,7 +75,7 @@ opencv/native/
 
 最低要求：至少提供目标架构的 `libs/<abi>/libopencv_java4.so`。
 
-> OpenCV Android SDK 下载链接：（待补充）
+> ⚠️ OpenCV 版本需 **4.7 以上**，否则 OpenCV DNN 模块无法正常读取 ONNX 文件。
 
 ### 4. 导入 Android Studio
 
@@ -75,9 +89,9 @@ opencv/native/
 
 | 组件 | 版本/说明 |
 |------|----------|
-| **模型** | Ultra-Fast-Lane-Detection-v2 (TuSimple, ResNet-18, 320×800) |
+| **模型** | Ultra-Fast-Lane-Detection-v2 (TuSimple / CULane) |
 | **推理** | ONNX Runtime 1.17.0 (XNNPACK + 图优化) |
-| **图像** | OpenCV 4.x (YUV→BGR, 预处理) |
+| **图像** | OpenCV 4.7+ (YUV→BGR, 预处理) |
 | **摄像头** | CameraX (ImageAnalysis, 640×480) |
 | **UI** | Material3 DayNight, ConstraintLayout |
 | **最低 SDK** | Android 7.0 (API 24) |
