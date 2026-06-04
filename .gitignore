@@ -17,13 +17,9 @@ local.properties
 # ONNX 模型文件（体积过大，通过网盘发布）
 *.onnx
 
-# OpenCV 原生库（体积过大，通过 OpenCV Android SDK 提供）
-/opencv/native/libs/
-/opencv/native/staticlibs/
-/opencv/native/3rdparty/
-/opencv/native/bin/
+# OpenCV SDK（体积过大，通过网盘提供，需用户自行下载放入 opencv/ 目录）
+/opencv/
 
 # 构建输出
 /app/build/
-/opencv/build/
 /app/release/

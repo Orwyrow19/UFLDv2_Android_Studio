@@ -20,11 +20,6 @@ UFLDv2_Android_Studio/
 │   │   ├── res/                               # 布局、图标、颜色、主题
 │   │   └── AndroidManifest.xml
 │   └── build.gradle
-├── opencv/
-│   ├── java/          # OpenCV Java 封装
-│   ├── native/jni/    # OpenCV JNI 头文件
-│   ├── etc/           # Haar/LBP 级联分类器
-│   └── build.gradle
 ├── build.gradle
 ├── settings.gradle
 └── README.md
@@ -38,51 +33,49 @@ UFLDv2_Android_Studio/
 git clone https://github.com/Orwyrow19/UFLDv2_Android_Studio.git
 ```
 
-### 2. 下载 ONNX 模型文件
+### 2. 下载依赖（网盘）
 
-模型文件在百度云盘：
+所有体积较大的依赖文件均已排除出仓库，需要通过网盘下载：
 
-> 🔗 链接：https://pan.baidu.com/s/1b68-q_NX2PQPHZQn2h-x2A  
-> 🔑 提取码：**jfwn**
+| 文件 | 网盘链接 | 提取码 | 放入位置 |
+|------|----------|--------|----------|
+| ONNX 模型 (4个) | https://pan.baidu.com/s/1b68-q_NX2PQPHZQn2h-x2A | **jfwn** | `app/src/main/assets/` |
+| OpenCV SDK | https://pan.baidu.com/s/1U1joTGpr9daObHUT3WATgg | **1xjs** | `opencv/` (项目根目录下) |
 
-网盘内包含 4 个 ONNX 模型：
+#### ONNX 模型
 
-| 模型文件 | 数据集 | 主干网络 | 输入尺寸 | 推荐场景 |
-|----------|--------|----------|----------|----------|
+网盘内含 4 个模型文件，选一个放入 `app/src/main/assets/`：
+
+| 模型文件 | 数据集 | 主干 | 输入尺寸 | 推荐场景 |
+|----------|--------|------|----------|----------|
 | `ufldv2_tusimple_res18_320x800.onnx` | TuSimple | ResNet-18 | 320×800 | **默认**，速度快 |
 | `ufldv2_tusimple_res34_320x800.onnx` | TuSimple | ResNet-34 | 320×800 | 精度更高 |
 | `ufldv2_culane_res18_320x1600.onnx` | CULane | ResNet-18 | 320×1600 | 场景更广 |
 | `ufldv2_culane_res34_320x1600.onnx` | CULane | ResNet-34 | 320×1600 | 最高精度 |
 
-将选用的模型文件放入：
+> 切换模型：修改 `LaneDetect.java` 中的 `MODEL_NAME` 常量。
+
+#### OpenCV SDK
+
+下载后解压，将 `sdk/` 目录重命名为 `opencv/` 放入项目根目录：
 
 ```
-app/src/main/assets/ufldv2_tusimple_res18_320x800.onnx
+UFLDv2_Android_Studio/
+└── opencv/            # ← 解压后放这里
+    ├── build.gradle
+    ├── java/
+    └── native/
 ```
 
-> 切换模型：修改 `LaneDetect.java` 第 24 行的 `MODEL_NAME` 常量即可。
+> ⚠️ OpenCV 版本需 **4.7 以上**，否则 DNN 模块无法正常读取 ONNX 文件。  
+> 项目会自动检测 `opencv/` 目录是否存在 —— 存在则作为模块导入，不存在则尝试从 `app/libs/` 加载预编译的 `.aar`。
 
-### 3. 补充 OpenCV 原生库
-
-仓库排除了 OpenCV 原生库（体积过大）。需要自行补充：
-
-```
-opencv/native/
-├── libs/           # 各架构的 libopencv_java4.so
-├── staticlibs/     # 各架构的 .a 静态库（可选）
-└── 3rdparty/       # 第三方依赖（可选）
-```
-
-最低要求：至少提供目标架构的 `libs/<abi>/libopencv_java4.so`。
-
-> ⚠️ OpenCV 版本需 **4.7 以上**，否则 OpenCV DNN 模块无法正常读取 ONNX 文件。
-
-### 4. 导入 Android Studio
+### 3. 导入 Android Studio
 
 1. 打开 Android Studio
 2. 选择 `File → Open`，选中项目根目录
 3. 等待 Gradle 同步完成
-4. 连接 Android 设备或启动模拟器（需支持 Camera2 API）
+4. 连接 Android 设备（需支持 Camera2 API）或启动模拟器
 5. 点击 Run ▶
 
 ## 技术栈

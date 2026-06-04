@@ -11,10 +11,16 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        jcenter() // 必须加，兼容OpenCV/ONNX
+        jcenter() // 兼容 OpenCV / ONNX
     }
 }
 
 rootProject.name = "LaneDetectAPP"
 include ':app'
-include ':opencv'
+
+// OpenCV 模块：如果 opencv/ 目录存在则自动导入，否则跳过
+// 用户需从网盘下载 OpenCV SDK 并解压到项目根目录下的 opencv/ 文件夹
+def opencvDir = new File(rootDir, 'opencv')
+if (opencvDir.exists() && new File(opencvDir, 'build.gradle').exists()) {
+    include ':opencv'
+}
